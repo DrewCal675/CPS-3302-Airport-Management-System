@@ -1,0 +1,62 @@
+import sqlite3
+
+def main():
+    conn = sqlite3.connect('airport.db')
+    cur = conn.cursor()
+
+    choice = '0'
+    while choice != '9':
+        print('\nAirport Management System')
+        print('1. Add Plane')
+        print('2. Add Passenger')
+        print('3. Add Flight')
+        print('4. Book Ticket')
+        print('5. View Planes')
+        print('6. View Passengers')
+        print('7. View Flights')
+        print('8. View Tickets')
+        print('9. Exit')
+        choice = input('Enter your choice: ')
+
+        if choice == '1':
+            capacity = input('Enter plane capacity: ')
+            cur.execute('''INSERT INTO Plane (Capacity)
+                           VALUES (?)''', (capacity,))
+            conn.commit()
+            print('Plane added successfully.')
+
+        elif choice == '2':
+            print('(Add Passenger coming soon)')
+
+        elif choice == '3':
+            print('(Add Flight coming soon)')
+
+        elif choice == '4':
+            print('(Book Ticket coming soon)')
+
+        elif choice == '5':
+            cur.execute('SELECT PlaneID, Capacity FROM Plane')
+            results = cur.fetchall()
+            print('\nPlaneID   Capacity')
+            for row in results:
+                print(f'{row[0]:<10}{row[1]}')
+
+        elif choice == '6':
+            print('(View Passengers coming soon)')
+
+        elif choice == '7':
+            print('(View Flights coming soon)')
+
+        elif choice == '8':
+            print('(View Tickets coming soon)')
+
+        elif choice == '9':
+            print('Goodbye!')
+
+        else:
+            print('Invalid choice, try again.')
+
+    conn.close()
+
+if __name__ == '__main__':
+    main()
