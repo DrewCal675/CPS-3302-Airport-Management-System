@@ -34,7 +34,21 @@ def main():
             print('Passenger added successfully.')
 
         elif choice == '3':
-            print('(Add Flight coming soon)')
+            cur.execute('SELECT PlaneID, Capacity FROM Plane')
+            planes = cur.fetchall()
+            if len(planes) == 0:
+                print('No planes exist yet. Add a plane first.')
+            else:
+                print('\nAvailable Planes:')
+                for row in planes:
+                    print(f'PlaneID {row[0]} (Capacity {row[1]})')
+                destination = input('Enter destination: ')
+                time = input('Enter departure time (e.g. 2027-05-10 14:30): ')
+                plane_id = input('Enter the PlaneID for this flight: ')
+                cur.execute('''INSERT INTO Flight (Time, Destination, PlaneID)
+                               VALUES (?, ?, ?)''', (time, destination, plane_id))
+                conn.commit()
+                print('Flight added successfully.')
 
         elif choice == '4':
             print('(Book Ticket coming soon)')
@@ -54,7 +68,11 @@ def main():
                 print(f'{row[0]:<6}{row[1]:<16}{row[2]}')
 
         elif choice == '7':
-            print('(View Flights coming soon)')
+            cur.execute('SELECT FlightID, Destination, Time, PlaneID FROM Flight')
+            results = cur.fetchall()
+            print('\nFlightID  Destination      Time               PlaneID')
+            for row in results:
+                print(f'{row[0]:<10}{row[1]:<17}{row[2]:<19}{row[3]}')
 
         elif choice == '8':
             print('(View Tickets coming soon)')
