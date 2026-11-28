@@ -26,7 +26,12 @@ def main():
             print('Plane added successfully.')
 
         elif choice == '2':
-            print('(Add Passenger coming soon)')
+            first_name = input('Enter first name: ')
+            last_name = input('Enter last name: ')
+            cur.execute('''INSERT INTO Passenger (FirstName, LastName)
+                           VALUES (?, ?)''', (first_name, last_name))
+            conn.commit()
+            print('Passenger added successfully.')
 
         elif choice == '3':
             print('(Add Flight coming soon)')
@@ -42,7 +47,11 @@ def main():
                 print(f'{row[0]:<10}{row[1]}')
 
         elif choice == '6':
-            print('(View Passengers coming soon)')
+            cur.execute('SELECT PassengerID, FirstName, LastName FROM Passenger')
+            results = cur.fetchall()
+            print('\nID    First Name      Last Name')
+            for row in results:
+                print(f'{row[0]:<6}{row[1]:<16}{row[2]}')
 
         elif choice == '7':
             print('(View Flights coming soon)')
