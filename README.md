@@ -17,7 +17,7 @@ A desktop GUI application built with Python and SQLite for managing a single air
 - SQLite database (airport.db)
 
 ## Database Tables
-- Plane (PlaneID, Capacity)
+- Plane (PlaneID, Model, Capacity)
 - Passenger (PassengerID, FirstName, LastName)
 - Flight (FlightID, Time, Destination, PlaneID)
 - Ticket (TicketID, PassengerID, FlightID)
