@@ -17,6 +17,7 @@ def main():
     def add_plane():
         run_query('INSERT INTO Plane (Capacity, Model) VALUES (?, ?)', (capacity_entry.get(), model_entry.get()))
         tkinter.messagebox.showinfo('Success', 'Plane added.')
+        model_entry.delete(0, tkinter.END)
         capacity_entry.delete(0, tkinter.END)
 
     def update_plane():
