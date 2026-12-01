@@ -15,13 +15,13 @@ def main():
 
     # ----- PLANE -----
     def add_plane():
-        run_query('INSERT INTO Plane (Capacity) VALUES (?)', (capacity_entry.get(),))
+        run_query('INSERT INTO Plane (Capacity, Model) VALUES (?, ?)', (capacity_entry.get(), model_entry.get()))
         tkinter.messagebox.showinfo('Success', 'Plane added.')
         capacity_entry.delete(0, tkinter.END)
 
     def update_plane():
-        run_query('UPDATE Plane SET Capacity = ? WHERE PlaneID = ?',
-                  (capacity_entry.get(), plane_id_entry.get()))
+        run_query('UPDATE Plane SET Capacity = ?, Model = ? WHERE PlaneID = ?',
+                  (capacity_entry.get(), model_entry.get(), plane_id_entry.get()))
         tkinter.messagebox.showinfo('Success', 'Plane updated.')
 
     def delete_plane():
@@ -29,7 +29,7 @@ def main():
         tkinter.messagebox.showinfo('Success', 'Plane deleted.')
 
     def view_planes():
-        show_list('Planes (ID, Capacity)', run_query('SELECT PlaneID, Capacity FROM Plane'))
+        show_list('Planes (ID, Model, Capacity)', run_query('SELECT PlaneID, Model, Capacity FROM Plane'))
 
     # ----- PASSENGER -----
     def add_passenger():
@@ -117,6 +117,8 @@ def main():
 
     # Plane row
     pf = tkinter.Frame(main_window)
+    tkinter.Label(pf, text='Model:').pack(side='left')
+    model_entry = tkinter.Entry(pf, width=8); model_entry.pack(side='left')
     tkinter.Label(pf, text='Capacity:').pack(side='left')
     capacity_entry = tkinter.Entry(pf, width=8); capacity_entry.pack(side='left')
     tkinter.Label(pf, text='PlaneID:').pack(side='left')

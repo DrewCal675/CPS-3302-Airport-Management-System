@@ -11,6 +11,7 @@ def main():
         
     cur.execute('''CREATE TABLE IF NOT EXISTS Plane (
         PlaneID INTEGER PRIMARY KEY NOT NULL,
+        Model TEXT,
         Capacity INTEGER
         );''')
     
