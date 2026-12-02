@@ -2,6 +2,13 @@ import tkinter
 import tkinter.messagebox
 import sqlite3
 
+# ----- colors -----
+BG = '#eef2f7'       # window background
+CARD = '#ffffff'     # row background
+NAVY = '#1e2761'     # title
+TEAL = '#028090'    #Buttons
+WHITE = '#ffffff'
+
 def main():
 
     def run_query(query, params=()):
@@ -104,83 +111,108 @@ def main():
     def show_list(title, rows):
         popup = tkinter.Toplevel(main_window)
         popup.title(title)
-        listbox = tkinter.Listbox(popup, width=60, height=12)
-        listbox.pack(padx=10, pady=10)
+        popup.configure(bg=BG)
+        listbox = tkinter.Listbox(popup, width=70, height=12, font=('Consolas', 11))
+        listbox.pack(padx=12, pady=12)
         if len(rows) == 0:
             listbox.insert(tkinter.END, 'No records found.')
         else:
             for row in rows:
-                listbox.insert(tkinter.END, '   '.join(str(item) for item in row))
+                line = ''
+                for item in row:
+                    line += f'{str(item):<18}'
+                listbox.insert(tkinter.END, line)
+
+    # ----- helper functions to build styled widgets -----
+    def make_label(parent, text):
+        return tkinter.Label(parent, text=text, bg=CARD, fg=NAVY, font=('Segoe UI', 10))
+
+    def make_entry(parent, width):
+        return tkinter.Entry(parent, width=width, font=('Segoe UI', 10),
+                             relief='solid', borderwidth=1)
+
+    def make_button(parent, text, command):
+        return tkinter.Button(parent, text=text, command=command,
+                              bg=TEAL, fg=WHITE, font=('Segoe UI', 9, 'bold'),
+                              relief='flat', padx=8, pady=3, cursor='hand2',
+                              activebackground=NAVY, activeforeground=WHITE)
+
+    def make_section(parent, heading):
+        card = tkinter.Frame(parent, bg=CARD, padx=12, pady=10)
+        tkinter.Label(card, text=heading, bg=CARD, fg=TEAL,
+                      font=('Segoe UI', 11, 'bold')).pack(anchor='w', pady=(0, 6))
+        row = tkinter.Frame(card, bg=CARD)
+        row.pack(anchor='w')
+        card.pack(fill='x', padx=12, pady=6)
+        return row
 
     # ----- window -----
     main_window = tkinter.Tk()
     main_window.title('Airport Management System')
-    main_window.geometry('1000x400')
-    main_window.configure(padx=15, pady=15, bg='#f0f4f8')
+    main_window.geometry('1040x520')
+    main_window.configure(bg=BG, padx=16, pady=16)
 
-    title = tkinter.Label(main_window, text='Airport Management System',
-                          font=('Arial', 18, 'bold'), bg='#f0f4f8', fg='#1e2761')
-    title.pack(pady=(0, 15))
+    tkinter.Label(main_window, text='Airport Management System',
+                  bg=BG, fg=NAVY, font=('Segoe UI', 20, 'bold')).pack(pady=(0, 12))
 
-    # Plane row
-    pf = tkinter.Frame(main_window)
-    tkinter.Label(pf, text='Model:').pack(side='left')
-    model_entry = tkinter.Entry(pf, width=8); model_entry.pack(side='left')
-    tkinter.Label(pf, text='Capacity:').pack(side='left')
-    capacity_entry = tkinter.Entry(pf, width=8); capacity_entry.pack(side='left')
-    tkinter.Label(pf, text='PlaneID:').pack(side='left')
-    plane_id_entry = tkinter.Entry(pf, width=5); plane_id_entry.pack(side='left')
-    tkinter.Button(pf, text='Add', command=add_plane).pack(side='left', padx=2)
-    tkinter.Button(pf, text='Update', command=update_plane).pack(side='left', padx=2)
-    tkinter.Button(pf, text='Delete', command=delete_plane).pack(side='left', padx=2)
-    tkinter.Button(pf, text='View Planes', command=view_planes).pack(side='left', padx=2)
-    pf.pack(padx=10, pady=5, anchor='w')
+    # Plane section
+    pf = make_section(main_window, 'Planes')
+    make_label(pf, 'Model:').pack(side='left')
+    model_entry = make_entry(pf, 8); model_entry.pack(side='left', padx=(0, 8))
+    make_label(pf, 'Capacity:').pack(side='left')
+    capacity_entry = make_entry(pf, 8); capacity_entry.pack(side='left', padx=(0, 8))
+    make_label(pf, 'PlaneID:').pack(side='left')
+    plane_id_entry = make_entry(pf, 5); plane_id_entry.pack(side='left', padx=(0, 8))
+    make_button(pf, 'Add', add_plane).pack(side='left', padx=2)
+    make_button(pf, 'Update', update_plane).pack(side='left', padx=2)
+    make_button(pf, 'Delete', delete_plane).pack(side='left', padx=2)
+    make_button(pf, 'View Planes', view_planes).pack(side='left', padx=2)
 
-    # Passenger row
-    paf = tkinter.Frame(main_window)
-    tkinter.Label(paf, text='First:').pack(side='left')
-    first_entry = tkinter.Entry(paf, width=8); first_entry.pack(side='left')
-    tkinter.Label(paf, text='Last:').pack(side='left')
-    last_entry = tkinter.Entry(paf, width=8); last_entry.pack(side='left')
-    tkinter.Label(paf, text='PassengerID:').pack(side='left')
-    passenger_id_entry = tkinter.Entry(paf, width=5); passenger_id_entry.pack(side='left')
-    tkinter.Button(paf, text='Add', command=add_passenger).pack(side='left', padx=2)
-    tkinter.Button(paf, text='Update', command=update_passenger).pack(side='left', padx=2)
-    tkinter.Button(paf, text='Delete', command=delete_passenger).pack(side='left', padx=2)
-    tkinter.Button(paf, text='View Passengers', command=view_passengers).pack(side='left', padx=2)
-    paf.pack(padx=10, pady=5, anchor='w')
+    # Passenger section
+    paf = make_section(main_window, 'Passengers')
+    make_label(paf, 'First:').pack(side='left')
+    first_entry = make_entry(paf, 8); first_entry.pack(side='left', padx=(0, 8))
+    make_label(paf, 'Last:').pack(side='left')
+    last_entry = make_entry(paf, 8); last_entry.pack(side='left', padx=(0, 8))
+    make_label(paf, 'PassengerID:').pack(side='left')
+    passenger_id_entry = make_entry(paf, 5); passenger_id_entry.pack(side='left', padx=(0, 8))
+    make_button(paf, 'Add', add_passenger).pack(side='left', padx=2)
+    make_button(paf, 'Update', update_passenger).pack(side='left', padx=2)
+    make_button(paf, 'Delete', delete_passenger).pack(side='left', padx=2)
+    make_button(paf, 'View Passengers', view_passengers).pack(side='left', padx=2)
 
-    # Flight row
-    ff = tkinter.Frame(main_window)
-    tkinter.Label(ff, text='Dest:').pack(side='left')
-    dest_entry = tkinter.Entry(ff, width=8); dest_entry.pack(side='left')
-    tkinter.Label(ff, text='Time:').pack(side='left')
-    time_entry = tkinter.Entry(ff, width=12); time_entry.pack(side='left')
-    tkinter.Label(ff, text='PlaneID:').pack(side='left')
-    flight_plane_entry = tkinter.Entry(ff, width=5); flight_plane_entry.pack(side='left')
-    tkinter.Label(ff, text='FlightID:').pack(side='left')
-    flight_id_entry = tkinter.Entry(ff, width=5); flight_id_entry.pack(side='left')
-    tkinter.Button(ff, text='Add', command=add_flight).pack(side='left', padx=2)
-    tkinter.Button(ff, text='Update', command=update_flight).pack(side='left', padx=2)
-    tkinter.Button(ff, text='Delete', command=delete_flight).pack(side='left', padx=2)
-    tkinter.Button(ff, text='View Flights', command=view_flights).pack(side='left', padx=2)
-    ff.pack(padx=10, pady=5, anchor='w')
+    # Flight section
+    ff = make_section(main_window, 'Flights')
+    make_label(ff, 'Dest:').pack(side='left')
+    dest_entry = make_entry(ff, 8); dest_entry.pack(side='left', padx=(0, 8))
+    make_label(ff, 'Time:').pack(side='left')
+    time_entry = make_entry(ff, 12); time_entry.pack(side='left', padx=(0, 8))
+    make_label(ff, 'PlaneID:').pack(side='left')
+    flight_plane_entry = make_entry(ff, 5); flight_plane_entry.pack(side='left', padx=(0, 8))
+    make_label(ff, 'FlightID:').pack(side='left')
+    flight_id_entry = make_entry(ff, 5); flight_id_entry.pack(side='left', padx=(0, 8))
+    make_button(ff, 'Add', add_flight).pack(side='left', padx=2)
+    make_button(ff, 'Update', update_flight).pack(side='left', padx=2)
+    make_button(ff, 'Delete', delete_flight).pack(side='left', padx=2)
+    make_button(ff, 'View Flights', view_flights).pack(side='left', padx=2)
 
-    # Ticket row
-    tf = tkinter.Frame(main_window)
-    tkinter.Label(tf, text='PassengerID:').pack(side='left')
-    ticket_passenger_entry = tkinter.Entry(tf, width=5); ticket_passenger_entry.pack(side='left')
-    tkinter.Label(tf, text='FlightID:').pack(side='left')
-    ticket_flight_entry = tkinter.Entry(tf, width=5); ticket_flight_entry.pack(side='left')
-    tkinter.Label(tf, text='TicketID:').pack(side='left')
-    ticket_id_entry = tkinter.Entry(tf, width=5); ticket_id_entry.pack(side='left')
-    tkinter.Button(tf, text='Book', command=book_ticket).pack(side='left', padx=2)
-    tkinter.Button(tf, text='Update', command=update_ticket).pack(side='left', padx=2)
-    tkinter.Button(tf, text='Delete', command=delete_ticket).pack(side='left', padx=2)
-    tkinter.Button(tf, text='View Tickets', command=view_tickets).pack(side='left', padx=2)
-    tf.pack(padx=10, pady=5, anchor='w')
+    # Ticket section
+    tf = make_section(main_window, 'Tickets')
+    make_label(tf, 'PassengerID:').pack(side='left')
+    ticket_passenger_entry = make_entry(tf, 5); ticket_passenger_entry.pack(side='left', padx=(0, 8))
+    make_label(tf, 'FlightID:').pack(side='left')
+    ticket_flight_entry = make_entry(tf, 5); ticket_flight_entry.pack(side='left', padx=(0, 8))
+    make_label(tf, 'TicketID:').pack(side='left')
+    ticket_id_entry = make_entry(tf, 5); ticket_id_entry.pack(side='left', padx=(0, 8))
+    make_button(tf, 'Book', book_ticket).pack(side='left', padx=2)
+    make_button(tf, 'Update', update_ticket).pack(side='left', padx=2)
+    make_button(tf, 'Delete', delete_ticket).pack(side='left', padx=2)
+    make_button(tf, 'View Tickets', view_tickets).pack(side='left', padx=2)
 
-    tkinter.Button(main_window, text='Quit', command=main_window.destroy).pack(pady=10)
+    # Quit
+    tkinter.Button(main_window, text='Quit', command=main_window.destroy,
+                   bg='#c0392b', fg=WHITE, font=('Segoe UI', 9, 'bold'),
+                   relief='flat', padx=12, pady=4, cursor='hand2').pack(pady=14)
 
     tkinter.mainloop()
 
