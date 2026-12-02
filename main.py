@@ -115,6 +115,12 @@ def main():
     # ----- window -----
     main_window = tkinter.Tk()
     main_window.title('Airport Management System')
+    main_window.geometry('1000x400')
+    main_window.configure(padx=15, pady=15, bg='#f0f4f8')
+
+    title = tkinter.Label(main_window, text='Airport Management System',
+                          font=('Arial', 18, 'bold'), bg='#f0f4f8', fg='#1e2761')
+    title.pack(pady=(0, 15))
 
     # Plane row
     pf = tkinter.Frame(main_window)
